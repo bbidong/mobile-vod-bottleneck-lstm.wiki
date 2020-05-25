@@ -8,7 +8,20 @@ datasets目录下的`train_VID_list.txt`等txt文件可通过`get_VID_list.py`, 
 - `train_VID_seqs_list.txt`: 把`train_VID_list.txt`的10行合成1行
 - `val_VID_seqs_list.txt`: 同理
 # 环境
-- python 3.6 (3.5会报错)
+- python==3.6 (3.5会报错)
+- pytorch==1.0
+- torchvision==0.2.0
+# 代码运行
+## single frame的训练
+`CUDA_VISIBLE_DEVICES=3 python train_mvod_basenet.py --batch_size 32 --lr 0.00003 --datasets datasets/ILSVRC2017_VID/ILSVRC --pretrained models/mobilenetv1_new.pth`
+- 生成的模型及tensorboard会放在`models/basenet/batch32_lr3e-05`下
+- --datasets目录要包括Annotations, ImageSets, Data
+- width_mult = 1时，原代码提供的模型mAP为0.43，我训练的不加pretrained模型mAP为0.36，精度远低于paper
+## 加入LSTM的multi frame训练
+我没有测试，issue里说效果不好
+## 评估mAP
+'python evaluate.py --net basenet'
+
 # 文件结构
 - `evaluate.py`: 把预测结果按class保存在`eval_results`下，以`det_test_airplane.txt`为例，格式如下，从左往右依次为 img路径，score概率，x1, y1, x2, y2 
   > ILSVRC2015_val_00000000/000006 0.010405004 442.01465 26.026163 619.0668 200.16707
