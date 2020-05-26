@@ -20,7 +20,7 @@ datasets目录下的`train_VID_list.txt`等txt文件可通过`get_VID_list.py`, 
 ## 加入LSTM的multi frame训练
 我没有测试，issue里说效果不好
 ## 评估mAP
-'python evaluate.py --net basenet'
+`python evaluate.py --net basenet`
 
 # 文件结构
 - `evaluate.py`: 把预测结果按class保存在`eval_results`下，以`det_test_airplane.txt`为例，格式如下，从左往右依次为 img路径，score概率，x1, y1, x2, y2 
