@@ -16,7 +16,7 @@ datasets目录下的`train_VID_list.txt`等txt文件可通过`get_VID_list.py`, 
 `CUDA_VISIBLE_DEVICES=3 python train_mvod_basenet.py --batch_size 32 --lr 0.00003 --datasets datasets/ILSVRC2017_VID/ILSVRC --pretrained models/mobilenetv1_new.pth`
 - 生成的模型及tensorboard会放在`models/basenet/batch32_lr3e-05`下
 - --datasets目录要包括Annotations, ImageSets, Data
-- width_mult = 1时，原代码提供的模型mAP为0.43，我训练的不加pretrained模型mAP为0.36，精度远低于paper
+- width_mult = 1时，原代码提供的模型mAP为0.43，我训练的不加pretrained模型mAP为0.36，加pretrained模型mAP为0.41，精度远低于paper
 ## 加入LSTM的multi frame训练
 我没有测试，issue里说效果不好
 ## 评估mAP
